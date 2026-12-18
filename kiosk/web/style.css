@@ -1,0 +1,610 @@
+@font-face{font-family:Pretendard;src:url("pretendard.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root {
+  --blue:var(--civic-action); --surface:var(--civic-surface);
+  --edge:clamp(16px,2vw,28px); --lip:clamp(12px,1.6vw,24px);
+  --bezel:clamp(8px,.9vw,13px);
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:#e7efed; color:var(--civic-ink);
+  font:500 20px/1.45 var(--civic-type); letter-spacing:-.02em;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+main {
+  width:min(100%,1580px); margin:auto; padding:0 clamp(24px,4.8vw,80px);
+  display:grid; grid-template-columns:minmax(268px,1fr) minmax(630px,2fr);
+  align-items:end; gap:clamp(22px,4vw,70px); min-height:100svh;
+}
+aside { align-self:stretch; display:flex; flex-direction:column; justify-content:space-between; padding:clamp(26px,6vh,72px) 0; gap:32px }
+.brand { display:flex; align-items:center; gap:11px; font-size:clamp(24px,2vw,32px); font-weight:760; letter-spacing:-.04em }
+.brand img { width:1.52em; height:1.52em }
+#step { font-weight:700; color:var(--blue); font-size:clamp(18px,1.5vw,23px) }
+h1 { font-size:clamp(37px,3.65vw,58px); line-height:1.21; letter-spacing:-.05em; margin:16px 0 22px; text-wrap:balance }
+p { line-height:1.6 }
+#caption { margin:0; color:var(--civic-copy); font-size:clamp(18px,1.55vw,24px); text-wrap:pretty }
+aside small { color:var(--civic-muted); font-size:16px; font-weight:560 }
+article {
+  min-width:0; margin-top:clamp(16px,3vh,42px); background:#f9fbfa;
+  border:2px solid #adbfbe; border-bottom:none; border-radius:36px 36px 0 0;
+  padding:0 var(--lip); box-shadow:5px 0 #c5d3d0;
+}
+header,nav,.bottom,.row,button { display:flex; align-items:center }
+header {
+  height:clamp(54px,8vh,78px); justify-content:center; position:relative;
+  font-size:clamp(23px,1.9vw,30px); font-weight:780; letter-spacing:.035em;
+}
+.led { position:absolute; left:14px; width:12px; height:12px; border-radius:50%; background:#068668; outline:3px solid #d6e6e1 }
+.grill { position:absolute; right:10px; width:52px; height:13px; border-block:3px solid #889c9e }
+.grill:after { content:""; display:block; margin-top:2px; height:3px; background:#889c9e }
+.glass { border:var(--bezel) solid #19323c; border-radius:22px; overflow:hidden; background:white; position:relative }
+footer { display:grid; grid-template-columns:2.3fr 1fr .85fr; gap:5%; padding:14px 5% 18px; text-align:center; font-size:16px; font-weight:650 }
+.slot,.finger { margin:9px auto 0; background:#203942; border:4px solid #d4dfdf; border-radius:7px }
+.slot { height:24px; overflow:hidden }
+.card { max-width:140px; border-bottom-color:#319780; min-height:44px }
+.finger { display:grid; place-items:center; width:60px; height:50px; margin-top:5px; color:#9ee9d3 }
+.finger svg { stroke:currentColor; width:32px; height:32px }
+#touch { display:none; position:absolute; pointer-events:none }
+nav,.bottom,.row { justify-content:space-between; gap:12px }
+nav { min-height:60px; padding:6px var(--edge); border-bottom:1px solid var(--civic-line); font-size:17px }
+nav b { display:flex; align-items:center; gap:8px; font-size:21px; letter-spacing:-.04em }
+nav span { color:var(--civic-copy) }
+nav span a { display:flex; align-items:center; margin:0; padding:0 9px; min-height:44px; font-size:16px; font-weight:650; text-decoration:underline; text-underline-offset:4px }
+nav em { margin-left:auto; font-size:16px; color:var(--civic-muted); font-style:normal }
+nav svg,.bottom svg { width:23px; height:23px; stroke:currentColor }
+nav svg { color:var(--blue) }
+.sub { color:var(--civic-muted); font-size:18px }
+button {
+  font:650 20px/1.35 var(--civic-type); letter-spacing:-.025em; color:inherit;
+  padding:10px 15px; border:0; border-radius:var(--civic-radius); min-height:54px;
+  background:var(--surface); cursor:pointer; gap:10px; justify-content:center; word-break:keep-all;
+}
+button:disabled { opacity:.55; cursor:default }
+#screen { padding:18px var(--edge); overflow:auto; scrollbar-color:#94aba8 transparent }
+h2 { font-size:27px; line-height:1.32; letter-spacing:-.035em; margin:0 }
+.primary { background:var(--blue); color:white }
+.chev { font:28px Arial; margin-left:auto }
+.list button { min-height:62px; padding:8px 16px; justify-content:start; text-align:left }
+svg { width:30px; height:30px; flex:none; stroke:var(--blue); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+.bottom { background:var(--surface); border-top:1px solid var(--civic-line); gap:0 }
+.bottom button { background:none; color:var(--civic-ink); width:50%; min-height:60px; border-radius:0; font-size:19px }
+.bottom button:disabled { color:#62767b; opacity:1 }
+.bottom:before { content:""; height:25px; width:1px; background:var(--civic-line); order:1 }
+#home { order:2 }
+.row>img:not(.qr){height:74px}
+.row h2{flex:1}
+.list{display:grid;gap:12px;margin-top:16px}
+.box{background:var(--surface);border:1px solid var(--civic-line);border-radius:12px;padding:18px 22px;margin:15px 0;line-height:1.55;word-break:keep-all;white-space:pre-line}
+.box b,a{color:var(--blue)}
+a{display:block;font-size:19px;margin-top:12px}
+.wide{width:100%;margin-top:12px;min-height:61px}
+
+.catalog{grid-template-columns:1fr 1fr}
+.catalog button{min-height:78px;font-size:21px}
+.actions{display:flex;gap:12px;margin:12px 0}
+.actions button{flex:1;min-height:68px}
+
+/* Document finder */
+.inquiry { padding-bottom:20px }
+.conversation { display:flex; flex-direction:column; height:100%; min-width:0 }
+#screen:has(.inquiry,.scan) { flex:1 0 auto }
+.glass:has(.inquiry,.scan) { min-height:min-content }
+.intro,.responseHead{display:flex;align-items:center;gap:15px}
+.intro{padding:2px 0 14px}
+.intro img{height:68px;width:60px;object-fit:contain}
+.intro h2{font-size:28px}
+.intro p{margin:5px 0 0;color:var(--civic-copy);line-height:1.4;font-size:19px}
+.question textarea{display:block;width:100%;resize:none;min-width:0;border:1.5px solid #93aba8;border-radius:16px;background:white;font:500 20px/1.5 var(--civic-type);color:var(--civic-ink);padding:16px 19px;letter-spacing:-.3px}
+.question textarea::placeholder{font-size:18px;color:var(--civic-muted);opacity:1}
+.glass .question textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px #0c78901a}
+.composer { border:1.5px solid #93aba8; border-radius:16px; padding:12px 14px 8px }
+.composer:focus-within { border-color:var(--blue); box-shadow:0 0 0 2px var(--civic-tint) }
+.glass .composer textarea,.glass .composer textarea:focus { border:none; border-radius:0; box-shadow:none; height:clamp(64px,10svh,102px); padding:0 }
+#length{display:block;text-align:right;font-size:16px;color:var(--civic-muted);font-variant-numeric:tabular-nums;pointer-events:none}
+.question button{min-width:132px;min-height:52px;font-size:19px;border-radius:13px}
+.question button:disabled{opacity:1;background:var(--civic-line);color:#526b7c}
+#notice{font-size:17px;color:var(--civic-muted);display:block;line-height:1.4}
+.initial .row{margin-top:12px}
+.examples{margin:18px 0 0}
+.examples h3{margin:0 0 9px;font-size:18px;color:var(--civic-copy)}
+.exampleOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exampleOptions button{background:var(--surface);border:1px solid var(--civic-line);color:var(--blue);font-size:19px}
+.exampleOptions button:hover{background:var(--civic-tint)}
+.responseBody { min-height:0; flex:1; overflow:auto; padding:2px 6px 22px 2px; scrollbar-color:#8ba8a4 transparent; overflow-wrap:anywhere }
+/* Give long content a visible scroll track on systems with overlay scrollbars. */
+@supports selector(::-webkit-scrollbar) {
+  :is(#screen,.responseBody,.answerTable,.guideBody) { scrollbar-color:auto }
+  :is(#screen,.responseBody,.answerTable,.guideBody)::-webkit-scrollbar { width:8px; height:8px }
+  :is(#screen,.responseBody,.answerTable,.guideBody)::-webkit-scrollbar-track { background:var(--surface) }
+  :is(#screen,.responseBody,.answerTable,.guideBody)::-webkit-scrollbar-thumb { background:#809995; border-radius:5px }
+}
+.responseBody:focus-visible,.answerTable:focus-visible { outline:2px solid var(--blue); outline-offset:-2px }
+.follow { flex:none }
+.context{display:flex;align-items:baseline;gap:18px;font-size:18px;line-height:1.45;padding:14px 20px;background:var(--surface);border-radius:13px;color:var(--civic-copy)}
+.context b{flex:none;color:var(--blue)}
+.context-final{background:var(--surface);padding:9px 14px;gap:11px;font-size:17px}
+.context-final b{color:var(--civic-copy)}
+.contextText{min-width:0;white-space:pre-line}
+.questionContext summary{cursor:pointer}
+.questionContext summary::after{
+ content:"";width:8px;height:8px;border:solid var(--civic-copy);border-width:0 2px 2px 0;
+ transform:rotate(45deg);margin-left:auto;align-self:center;flex:none
+}
+.questionContext[open] summary::after{transform:rotate(225deg)}
+.questionContext:not([open]) .contextText{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.responseDocuments{margin-top:22px;padding-top:16px;border-top:1px solid var(--civic-line)}
+.responseDocuments h2{font-size:21px;margin:0 0 8px}
+.documentOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.documentOptions button{
+ justify-content:space-between;min-height:62px;padding:7px 13px;text-align:left;
+ background:var(--surface);border:1px solid var(--civic-line);color:var(--civic-ink)
+}
+.documentOptions button:only-child{grid-column:1/-1}
+.documentOptions button:hover{background:var(--civic-tint)}
+.documentOptions strong,.documentOptions small{display:block}
+.documentOptions strong{font-size:20px;line-height:1.2}
+.documentOptions small{font-size:16px;color:var(--blue);margin-top:3px}
+.documentOptions .chev{color:var(--blue)}
+.responseHead { margin:14px 0 8px; gap:8px }
+.responseHead img { width:34px; height:38px; object-fit:contain }
+.responseHead h2 { font-size:22px }
+.responseText { font-size:19px; line-height:1.65 }
+.responseText > * { margin:0 }
+.responseText > * + * { margin-top:14px }
+.responseText h3 { font-size:1.06em; line-height:1.4; margin-bottom:6px }
+.responseText h3 + * { margin-top:0 }
+.responseText ul { padding-left:1.25em }
+.responseText li::marker { color:var(--blue) }
+.responseText li + li { margin-top:5px }
+.answerTable {
+  max-width:100%; overflow-x:auto; border:1px solid var(--civic-line); border-radius:10px;
+  scrollbar-color:var(--blue) var(--surface);
+}
+.answerTable table { width:100%; border-spacing:0; font-size:.95em; line-height:1.5; text-align:left }
+.answerTable :is(th,td) { padding:10px 13px; vertical-align:top; min-width:6em; white-space:pre-line }
+.answerTable table:has(th:nth-child(4)) :is(th,td) { min-width:7.5em }
+.answerTable th { color:var(--civic-strong); background:var(--civic-tint); font-weight:700; text-align:left }
+.answerTable td { border-top:1px solid var(--civic-line) }
+.answerTable :is(th,td) + * { border-left:1px solid var(--civic-line) }
+.answerTable tbody tr:nth-child(even) { background:#f6f9f8 }
+.references details{margin-top:14px;border-top:1px solid var(--civic-line)}
+.references summary{cursor:pointer;color:var(--blue);font-size:18px;font-weight:650;padding:14px 0}
+.references a{margin:0;font-size:18px;padding:9px 16px;background:var(--surface);line-height:1.5}
+.choices,.nextActions{display:flex;gap:12px;flex-wrap:wrap}
+.choices:not(:empty){margin-top:22px}
+.nextActions:not(:empty){margin-top:5px}
+.choices button,.nextActions button{flex:1 1 175px;min-height:59px;font-size:19px}
+.choices button{color:var(--blue);background:var(--civic-tint)}
+.choices:has(button:nth-child(4)) button,.nextActions:has(button:nth-child(4)) button{flex-basis:42%}
+.follow{border-top:1px solid var(--civic-line);padding-top:15px}
+.follow textarea{height:56px;padding:12px 16px;flex:1}
+.follow button{min-height:56px}
+.follow #notice{margin-top:7px}
+/* Shared heading and aligned document sections. Rows can grow for large text. */
+.serviceHeading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px;border-bottom:1px solid var(--civic-line)}
+.serviceHeading h2{font-size:32px;letter-spacing:-1.1px;word-break:keep-all}
+.serviceHeading a{margin:0;padding:14px 0 14px 12px;flex:none}
+.document{display:grid;min-height:100%;grid-template-rows:auto auto auto 1fr;word-break:keep-all}
+.document p{text-wrap:pretty;margin:0;padding:22px 0;font-size:24px;line-height:1.52;letter-spacing:-.45px;color:var(--civic-ink)}
+.document dl{margin:0;border-radius:16px;background:var(--surface);padding:0 24px}
+.document dl div{display:grid;grid-template-columns:144px 1fr;align-items:center;gap:12px;min-height:78px;padding:10px 0;line-height:1.45}
+.document dl div+div{border-top:1px solid var(--civic-line)}
+.document dt{font-weight:720;color:var(--blue)}
+.document dd{margin:0;font-weight:520}
+.document .actions{align-self:end;margin:20px 0 0;flex-wrap:wrap}
+.document .actions button{font-size:24px;min-height:72px}
+h1{word-break:keep-all}
+
+#screen:has(fieldset) .box p{margin:10px 0}
+.badge,.actions small{color:var(--blue);background:var(--civic-tint);font-size:16px;white-space:nowrap;padding:4px 8px;border-radius:7px}
+.catalog button{font-size:19px;gap:6px;padding:7px 9px}
+[data-stage=finger] .finger,[data-stage=card] .card{cursor:pointer;outline:4px solid var(--blue);outline-offset:2px}
+.slot:not(.card){position:relative;overflow:hidden;height:62px}
+.slot:not(.card):empty{height:33px}
+[data-stage=printing] .slot:not(.card),[data-stage=done] .slot:not(.card){background:white;color:var(--civic-ink);line-height:46px;font-size:16px;border-width:5px}
+[data-stage=printing] .slot:not(.card){animation:feed 2.3s ease-out}
+@keyframes feed{from{clip-path:inset(0 0 95% 0)}to{clip-path:inset(0)}}
+progress{accent-color:var(--blue);width:90%}
+.answer-progress{
+ width:90%;height:8px;margin-top:16px;overflow:hidden;border-radius:999px;background:#d8e7ed
+}
+.answer-progress::before{
+ content:"";display:block;width:40%;height:100%;border-radius:inherit;
+ background:var(--blue);transform:translateX(75%)
+}
+@media(prefers-reduced-motion:no-preference){
+ .answer-progress::before{animation:answer-progress-sweep 1.8s linear infinite}
+}
+@keyframes answer-progress-sweep{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(250%)}
+}
+@media(prefers-reduced-motion:reduce){[data-stage=printing] .slot:not(.card){animation:none}}
+.guide{display:flex;flex-direction:column;height:100%;gap:12px}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;font-size:20px}
+.tabs [aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.guideBody{overflow:auto;min-height:0;scrollbar-color:var(--civic-muted) transparent}
+.guideBlock,.paperRow,.hint{background:var(--surface);padding:12px 16px;margin-bottom:8px;border-radius:10px;font-size:20px;line-height:1.45;word-break:keep-all}
+.guideBlock b,.paperRow b{color:var(--blue);margin-right:10px}
+.guideBlock a{margin:5px 0}
+.hint{background:var(--civic-tint);color:var(--civic-strong);font-size:18px}
+.paperRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.paperRow button{flex:none;font-size:19px}
+.paperRow div div{font-size:18px;color:var(--civic-copy)}
+.guideBlock:last-child,.paperRow:last-child{margin-bottom:0}
+
+
+/* Help first, then the ten service categories. */
+.welcome { min-height:100%; display:flex; flex-direction:column; gap:clamp(14px,2.3vh,22px) }
+.hero {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:13px clamp(16px,2vw,28px); background:var(--civic-tint); border-radius:10px;
+}
+.friend p { font-size:clamp(19px,1.6vw,24px); font-weight:680; margin:0 0 10px; line-height:1.35 }
+.character { width:clamp(88px,8.4vw,126px); height:auto; aspect-ratio:1; object-fit:contain }
+.cta { min-height:55px; padding:10px 18px; gap:18px; font-size:clamp(19px,1.6vw,23px); font-weight:700 }
+.cta svg { width:23px; height:23px; stroke:currentColor }
+.directory { display:flex; flex-direction:column; flex:1; gap:10px }
+.directory h2 { font-size:clamp(20px,1.55vw,24px) }
+.grid { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:9px }
+.grid button {
+  min-height:54px; gap:9px; padding:8px 18px; justify-content:space-between;
+  text-align:left; font-size:clamp(18px,1.45vw,22px); font-weight:620;
+  background:var(--surface); border:1px solid #d3e2df;
+}
+.grid .forward { width:21px; height:21px; stroke:var(--blue); stroke-width:2 }
+.glass :is(input,select,textarea) { font-family:var(--civic-type) }
+.glass .row input { min-width:0; border:1.5px solid #8ba8a4; border-radius:10px; color:inherit }
+:where(button,input,textarea,select,summary,a):focus-visible { outline:3px solid var(--civic-focus); outline-offset:2px }
+.bottom button:focus-visible { outline-offset:-4px }
+.glass .primary:focus-visible { outline-color:var(--civic-strong) }
+.guideBody { padding-right:3px }
+.paperRow button,.guideBlock button { background:#fff; color:var(--blue) }
+.document a,.scan a,.box a,.guideBlock a { text-underline-offset:4px; font-weight:650 }
+@media(hover:hover) {
+  .glass button:enabled:hover { background:var(--civic-tint); color:var(--civic-strong); border-color:var(--blue) }
+  .glass :is(.primary,.tabs [aria-pressed=true]):enabled:hover { background:var(--civic-strong); color:white }
+}
+
+/* Electronic delivery */
+.scan { display:grid; grid-template-columns:minmax(170px,32%) minmax(0,1fr); align-items:center; gap:clamp(16px,1.6vw,26px); padding:18px 0 }
+#screen:has(.scan) .serviceHeading { min-height:52px; padding-bottom:8px }
+#screen:has(.scan) .serviceHeading h2 { font-size:clamp(21px,2vw,28px) }
+.scanTarget{display:grid;justify-items:center;min-width:0;padding:10px 8px 0;background:var(--surface);border-radius:12px}
+.scan .qr{width:min(100%,238px);height:auto;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}
+.scan a{display:flex;align-items:center;min-height:44px;margin:0;font-size:clamp(16px,1.35vw,19px)}
+.scan ol{list-style:none;counter-reset:delivery;margin:0;padding:0}
+.scan li{counter-increment:delivery;position:relative;padding-left:38px}
+.scan li+li{margin-top:13px}
+.scan li:before{content:counter(delivery);position:absolute;top:0;left:0;background:var(--civic-tint);color:var(--blue);border-radius:50%;width:32px;line-height:32px;text-align:center;font-weight:720;font-size:18px}
+.scan b{font-size:clamp(18px,1.5vw,21px);line-height:1.3}
+.scan p{font-size:clamp(16px,1.3vw,19px);color:var(--civic-copy);margin:4px 0 0;line-height:1.4}
+.qrNotice{text-align:center;word-break:keep-all;color:var(--civic-strong);font-weight:620;background:var(--civic-tint);padding:12px 10px;border-radius:10px;font-size:clamp(16px,1.3vw,18px)}
+
+/* Only show steps required for the chosen certificate. */
+.issuance{display:flex;flex-direction:column;min-height:100%;word-break:keep-all}
+.steps{display:flex;list-style:none;padding:0;margin:0 0 17px;align-items:center;min-height:62px}
+.steps li{display:flex;align-items:center;justify-content:center;flex:1;color:var(--civic-muted);font-size:19px;font-weight:600;white-space:nowrap}
+.steps li:before,.steps li:after{content:"";flex:1;height:2px;background:#dce6ec}
+.steps li:first-child:before,.steps li:last-child:after{visibility:hidden}
+.steps span{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 13px;border-radius:30px;margin:0 5px}
+.steps span:before{content:"";height:10px;width:10px;border-radius:50%;background:#bdccd5}
+.steps .past{color:var(--blue)}
+.steps .past span:before{height:17px;width:17px;box-sizing:border-box;background:var(--blue);content:"\2713";font:700 12px/17px Arial,sans-serif;color:white;text-align:center}
+.steps .past:after,.steps .past+li:before{background:#88c8ca}
+.steps [aria-current] span{background:var(--civic-tint);color:var(--civic-strong);font-weight:760;padding:12px 16px}
+.steps [aria-current] span:before{background:var(--blue);margin-right:3px;width:12px;height:12px}
+.doc{font-size:28px;line-height:1.28;border-bottom:1px solid var(--civic-line);padding-bottom:16px}
+.issuance>.wide{margin-top:auto;min-height:66px;font-size:23px}
+.verify,.confirm,.printing{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:228px;text-align:center;flex:1;padding:16px 0}
+.issuance :is(.verify,.confirm,.printing) svg{width:86px;height:86px;padding:13px;border-radius:50%;background:var(--civic-tint);fill:none;stroke:var(--blue);stroke-width:2.3;margin-bottom:13px}
+.verify h2,.printing h2,.confirm h2{font-size:28px}
+.verify p,.printing p,.confirm p{margin:9px 0;color:var(--civic-copy);line-height:1.45}
+.printing progress{width:48%;height:12px}
+[data-stage=done] .printing svg{stroke:var(--blue)}
+.fields{margin:12px 0 20px}
+.fields>div{display:flex;align-items:center;gap:10px;padding:16px 0}
+.fields>div+div{border-top:1px solid var(--civic-line)}
+.fields b{width:158px;font-size:21px}
+.fields button,.fields select{flex:1;font-size:20px;padding:9px 8px;min-height:57px}
+.fields select{border-radius:12px;border:1px solid #93aba8;color:inherit;background:var(--surface)}
+.fields [aria-pressed=true]{color:var(--civic-strong);background:var(--civic-tint);box-shadow:inset 0 0 0 2px var(--blue);gap:7px}
+.fields [aria-pressed=true]:before{content:"";width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);flex:none}
+.summary{padding:15px 0}
+.selected,.payment .sub{color:var(--civic-copy);font-size:19px}
+.quantity{margin:16px 0 12px}
+.quantity>div{display:flex;gap:8px;align-items:center}
+.quantity button{width:58px;height:58px;padding:0;font-size:31px;line-height:1;color:var(--blue);border-radius:50%;background:var(--civic-tint)}
+.quantity b{min-width:94px;text-align:center;font-size:31px}
+.cost,.payment{padding:18px 22px;background:var(--surface);border-radius:17px}
+.cost small{color:var(--civic-copy);margin-left:8px}
+.cost b,.payment b{font-size:27px;color:var(--blue)}
+.check{display:flex;gap:14px;font-size:18px;line-height:1.45;margin:0 0 14px}
+.check b{flex:none}
+.payment{margin-top:24px}
+.payment .sub{margin-top:8px}
+.payment .sub span:last-child{flex:none}
+.methodTitle{margin:28px 0 10px;font-weight:650}
+.methods{margin:0}
+.methods button{min-height:94px;background:var(--surface);color:var(--civic-strong);font-size:24px}
+.methods svg{width:36px;height:36px;fill:none}
+
+/* Fit the frame to the viewport. Long documents scroll inside the bezel. */
+@media (min-width:721px) {
+  article,.glass { display:flex; flex-direction:column }
+  article { height:clamp(684px,calc(100svh - clamp(16px,3vh,42px)),1030px) }
+  .glass,#screen { flex:1; min-height:0 }
+  header,footer,nav,.bottom { flex-shrink:0 }
+  .hero { padding:10px 16px; gap:14px }
+  .friend { display:contents }
+  .friend p { flex:1; margin:0; text-wrap:balance }
+  .character { order:-1; width:clamp(66px,9svh,94px) }
+  .cta { flex:none }
+}
+@media (min-width:721px) and (max-height:839px) {
+  header { height:48px }
+  footer { padding-block:8px }
+  .finger { height:46px }
+  nav { min-height:50px; padding-block:2px }
+  .bottom button { min-height:48px }
+  #screen { padding-block:12px }
+  .hero { padding-block:6px }
+  .character { width:62px }
+  .grid button { min-height:48px }
+  .grid { gap:6px 12px }
+  .welcome { gap:10px }
+  .directory { gap:6px }
+  .serviceHeading { min-height:56px }
+  .intro { padding:0 0 10px }
+  .intro h2 { font-size:24px }
+  .intro p { font-size:17px; margin-top:2px }
+  .initial .row { margin-top:8px }
+  .examples { margin-top:14px }
+  .exampleOptions button { font-size:17px; min-height:48px; padding:8px }
+  .scan { padding-block:12px; grid-template-columns:minmax(164px,29%) minmax(0,1fr) }
+  .scan li + li { margin-top:9px }
+  .scan p { font-size:16px; margin-top:2px }
+  .scan b { font-size:18px }
+  .qrNotice { padding:9px; font-size:16px }
+  .scan .qr { max-width:180px }
+  .responseHead { margin:8px 0 6px }
+  .responseHead img { width:30px; height:32px }
+  .answerTable :is(th,td) { padding:6px 10px }
+  .responseText > * + * { margin-top:10px }
+  .follow textarea { height:50px; padding:9px 13px }
+  .follow button { min-height:50px }
+  .follow #notice { font-size:16px; margin-top:5px }
+  .responseText { font-size:18px }
+  .follow { padding-top:10px }
+  .document p { padding:14px 0; font-size:21px }
+  .document dl div { min-height:60px; font-size:18px }
+  .document .actions { margin-top:14px }
+  .document .actions button,.issuance>.wide { min-height:56px; font-size:20px }
+  .steps { min-height:50px; margin-bottom:12px }
+  .verify,.confirm,.printing { min-height:200px; padding-block:10px }
+  .issuance :is(.verify,.confirm,.printing) svg { width:66px; height:66px; margin-bottom:8px }
+}
+@media (min-width:721px) and (max-width:1020px) {
+  article { flex:1 0 clamp(620px,76svh,780px); min-height:0; max-height:1020px; height:auto }
+}
+
+/* Compact layouts reflow without scaling down touch targets. */
+@media (min-width:1021px) and (max-width:1190px) {
+  main { padding-inline:24px; gap:22px; grid-template-columns: minmax(0,1fr) minmax(656px,2.25fr) }
+  .steps span { padding:10px 6px; font-size:16px }
+}
+@media (max-width:1020px) {
+  main { display:flex; flex-direction:column; padding:16px 16px 0; max-width:860px; gap:16px }
+  aside { padding:0 8px; gap:12px; display:grid; grid-template-columns:1fr auto; align-items:center }
+  .brand { font-size:22px }
+  aside small { grid-column:2; grid-row:1; font-size:14px }
+  aside section { grid-column:1/-1 }
+  #step { display:none }
+  h1 { font-size:28px; margin:0 0 4px; text-wrap:pretty }
+  h1 br,#caption br { display:none }
+  #caption { font-size:17px }
+  article { width:100%; margin:auto 0 0; border-radius:24px 24px 0 0 }
+  .steps span { font-size:16px; padding:10px 6px }
+}
+@media (max-width:720px) {
+  :root { --lip:6px; --bezel:5px; --edge:12px }
+  body { font-size:17px }
+  main { padding:12px 6px 0; gap:12px }
+  aside { gap:10px }
+  .brand { font-size:19px; gap:6px; white-space:nowrap }
+  aside small { font-size:13px; text-align:right; text-wrap:balance }
+  h1 { font-size:24px }
+  #caption { font-size:16px; line-height:1.45 }
+  header { height:46px; font-size:19px }
+  .led { width:8px; height:8px }
+  .grill { width:30px }
+  .glass { border-radius:15px }
+  nav { min-height:50px; font-size:15px; gap:8px; flex-wrap:wrap; padding-block:2px }
+  nav b { font-size:16px; gap:4px }
+  nav span a { font-size:14px; padding:0 2px }
+  nav em { font-size:14px }
+  nav svg,.bottom svg { width:20px; height:20px }
+  #screen { height:auto; min-height:300px; padding:12px var(--edge) }
+  .bottom button { min-height:50px; font-size:16px; gap:6px }
+  button { font-size:17px; gap:6px; padding:9px 10px; min-height:48px }
+  .hero { padding:12px; gap:4px; border-radius:10px }
+  .character { width:clamp(52px,17vw,80px) }
+  .slot.card { margin-top:7px }
+  .slot:not(.card):empty { height:30px }
+  .friend p { font-size:16px; line-height:1.4; margin-bottom:8px }
+  .cta { min-height:48px; font-size:17px; gap:9px; padding-inline:12px }
+  .cta svg { width:19px; height:19px }
+  .directory h2 { font-size:18px }
+  .grid { gap:6px }
+  .grid button { min-height:54px; font-size:16px; gap:7px; padding:6px 8px; line-height:1.3 }
+  .grid .forward { width:18px; height:18px }
+  footer { gap:8px; padding:8px 2px 10px; font-size:13px; grid-template-columns:1.6fr 1fr .9fr }
+  .finger { height:46px; width:50px }
+  .finger svg { width:28px; height:28px }
+  .slot:not(.card):not(:empty) { height:auto; min-height:50px; padding:4px; font-size:13px; line-height:1.3 }
+  .slot.card { min-height:44px }
+  h2,.serviceHeading h2,.intro h2,.responseHead h2,.doc { font-size:21px }
+  .serviceHeading { min-height:52px; gap:10px }
+  .serviceHeading a,a,.sub,.intro p,.paperRow div div, .documentOptions small { font-size:16px }
+  .row>img:not(.qr),.intro img,.responseHead img { width:44px; height:48px; object-fit:contain }
+  .list,.catalog,.documentOptions,.exampleOptions { grid-template-columns:1fr; gap:8px }
+  .list button,.catalog button,.actions button,.issuance>.wide,.wide { min-height:52px; font-size:17px; padding:9px 12px }
+  .badge,.actions small { font-size:14px }
+  .box,.guideBlock,.hint,.paperRow,.responseText,.documentOptions strong,.references a,.question textarea,.scan p,.scan b,.qrNotice { font-size:16px }
+  .document { grid-template-rows:auto auto auto auto }
+  .document p { padding:16px 0; font-size:18px }
+  .document dl { padding:0 12px }
+  .document dl div { grid-template-columns:1fr; gap:4px; padding:12px 0; min-height:0 }
+  .document dt,.document dd { font-size:16px }
+  .actions { flex-wrap:wrap }
+  .actions button { flex:1 1 120px }
+  .document .actions { gap:8px; margin-top:12px }
+  .document .actions button { font-size:18px; min-height:56px; flex-direction:column; gap:2px; padding:6px }
+  .document .actions small { padding:2px 5px }
+  .document dd { margin:0 }
+  .scan { grid-template-columns:1fr; gap:14px; padding-block:12px }
+  .scan .qr { width:min(100%,clamp(156px,24svh,206px)); height:auto }
+  .scan ol { padding-left:0 }
+  .tabs { gap:5px; display:grid; grid-template-columns:1fr 1fr }
+  .tabs button,.question button,.exampleOptions button { padding:8px; font-size:16px; min-width:0; min-height:46px }
+  .paperRow,.initial .row,form.row { flex-wrap:wrap }
+  .initial button,.paperRow button,form.row button,form.row input { width:100%; flex-basis:100% }
+  .inquiry { padding-bottom:18px }
+  .exampleOptions { gap:8px }
+  .initial .row { gap:8px }
+  .intro { gap:10px; padding-bottom:12px }
+  .examples { margin-top:14px }
+  .responseHead img { width:30px; height:34px }
+  .responseBody { padding-inline:0 }
+  .answerTable table { font-size:15px }
+  .answerTable :is(th,td) { padding:9px 7px; min-width:5em; word-break:normal }
+  .follow .row { gap:6px }
+  .follow button { min-width:76px }
+  .follow textarea { min-width:0; height:68px; padding:9px 10px }
+  .context { align-items:flex-start }
+  .context b { padding-top:1px }
+  .responseDocuments h2 { font-size:18px }
+  .responseText h3 { font-size:18px }
+  .scan li { padding-left:36px }
+  .scan li:before { width:27px; line-height:27px; font-size:16px }
+  .context-final b { white-space:nowrap }
+  .context { font-size:15px; padding:10px; gap:8px }
+  .question textarea { padding:10px; min-width:0; line-height:1.45 }
+  .composer { padding:10px 10px 6px }
+  .question textarea::placeholder,#notice,.sub,#length { font-size:15px }
+  .steps { min-height:44px; margin-bottom:12px; gap:4px }
+  .steps li { font-size:14px; flex:1; white-space:normal; text-align:center }
+  .steps span,.steps [aria-current] span { font-size:14px; padding:6px 2px; border-radius:5px; margin:0; line-height:1.25 }
+  .steps li:before,.steps li:after,.steps span:before { display:none }
+  .fields>div { flex-wrap:wrap; padding-block:10px; gap:6px }
+  .fields b { width:100%; font-size:17px }
+  .fields :is(button,select) { flex:1 1 40%; font-size:16px; padding:7px; min-width:0; min-height:48px }
+  .quantity,.cost,.payment .row,.check { flex-wrap:wrap; gap:8px; font-size:16px }
+  .quantity b,.cost b,.payment b { font-size:22px }
+  .check b { flex:0 0 auto }
+  .selected,.payment .sub,.cost small { font-size:16px }
+  .verify,.confirm,.printing { min-height:180px; padding-block:20px }
+  .verify h2,.confirm h2,.printing h2 { font-size:20px }
+  .verify p,.printing p,.confirm p { font-size:16px }
+}
+@media(max-width:420px) {
+  .grid button { font-size:clamp(14px,4.2vw,16px); gap:2px; padding-inline:clamp(5px,2vw,9px) }
+  .document .actions { gap:6px }
+  .document .actions small { font-size:13px }
+  .grid .forward { width:16px; height:16px }
+  :root { --edge:9px }
+}
+
+/* Let longer screens flow with the page when the whole machine cannot fit.
+   Keep the guide's scroll container for returning from document issuance. */
+@media (max-width:1020px), (max-height:695px) {
+  article:not(:has(.welcome)) { flex:auto; height:auto; max-height:none; display:block }
+  .glass:not(:has(.welcome)) { display:block }
+  #screen:not(:has(.welcome,.guide)) { height:auto; overflow:visible }
+  .conversation { height:auto }
+  .responseBody { overflow:visible; flex:auto }
+  #screen:has(.guide) { height:clamp(500px,70svh,820px) }
+}
+@media (min-width:721px) and (max-width:1020px) {
+  article:not(:has(.welcome)) { flex:none; margin-top:0 }
+  main:not(:has(.welcome)) { justify-content:start }
+}
+@media (max-width:1020px) and (max-height:750px) {
+  main:not(:has(.welcome)) { gap:10px; padding-top:8px }
+  main:not(:has(.welcome)) aside { gap:6px }
+  main:not(:has(.welcome)) h1 { font-size:22px }
+  main:not(:has(.welcome)) #caption { font-size:16px; line-height:1.4 }
+}
+
+/* Keep all five category rows within the initial view on shorter displays. */
+@media (max-width:1020px) and (max-height:750px) {
+  main:has(.welcome) { padding-top:6px; gap:7px }
+  main:has(.welcome) aside { gap:5px }
+  main:has(.welcome) .brand { font-size:17px }
+  main:has(.welcome) aside small { font-size:12px }
+  main:has(.welcome) h1 { font-size:22px; margin-bottom:2px }
+  main:has(.welcome) #caption { font-size:15px; line-height:1.35 }
+  article:has(.welcome) header { height:36px; font-size:18px }
+  article:has(.welcome) nav { min-height:44px; padding-block:0 }
+  #screen:has(.welcome) { padding-block:7px }
+  .welcome,.directory { gap:6px }
+  .hero { padding:6px 10px }
+  .friend p { margin-bottom:3px; line-height:1.25 }
+  .cta { min-height:44px; padding-block:6px }
+  .directory h2 { font-size:17px }
+  .grid { gap:5px }
+  .grid button { min-height:clamp(44px,7.2svh,52px); padding-block:4px }
+}
+
+/* The help prompt joins the instructions beside the machine in landscape. */
+@media (min-width:540px) and (max-height:590px) and (orientation:landscape) {
+  main:has(.welcome) {
+    --rail:clamp(176px,28vw,300px); --gap:clamp(8px,2vw,22px);
+    --edge:8px; --bezel:5px; --lip:6px;
+    display:grid; grid-template-columns:var(--rail) minmax(0,1fr);
+    gap:var(--gap); padding:6px 6px 0; max-width:1280px; align-items:start;
+  }
+  main:has(.welcome) aside {
+    display:flex; align-items:start; justify-content:start; gap:8px;
+    padding:4px 4px 136px; position:relative;
+  }
+  main:has(.welcome) .brand { font-size:18px }
+  main:has(.welcome) #step { display:none }
+  main:has(.welcome) h1 { font-size:22px; margin:0 0 6px }
+  main:has(.welcome) #caption { font-size:15px; line-height:1.35 }
+  main:has(.welcome) aside small { font-size:12px; text-align:left }
+  article:has(.welcome) { position:relative; height:auto; margin:0; border-radius:18px 18px 0 0 }
+  article:has(.welcome) .glass { position:static; overflow:visible; border-radius:14px; flex:auto }
+  #screen:has(.welcome) { overflow:visible; min-height:0; padding-block:5px; flex:auto }
+  .welcome { min-height:0 }
+  .hero {
+    position:absolute; right:calc(100% + var(--gap) + 2px); top:clamp(194px,53svh,234px);
+    width:var(--rail); padding:0 4px; background:transparent;
+  }
+  .character { display:none }
+  .friend { display:block; width:100% }
+  .friend p { font-size:16px; margin-bottom:8px; text-wrap:pretty }
+  .cta { width:100%; font-size:16px; gap:6px; padding-inline:6px; min-height:44px }
+  article:has(.welcome) header { height:33px; font-size:17px }
+  article:has(.welcome) nav { font-size:14px; min-height:44px; padding-block:0; gap:6px }
+  article:has(.welcome) nav b { font-size:16px }
+  article:has(.welcome) nav span a { font-size:14px; padding:0 }
+  .directory { gap:4px }
+  .directory h2 { font-size:16px }
+  .grid { gap:4px }
+  .grid button { font-size:clamp(14px,2.1vw,18px); min-height:clamp(44px,12svh,56px); padding:4px 8px; gap:2px }
+  .grid .forward { width:16px; height:16px }
+  article:has(.welcome) .bottom { border-radius:0 0 9px 9px }
+}
+@media (min-width:540px) and (max-height:359px) {
+  main:has(.welcome) { padding-top:2px }
+  main:has(.welcome) aside { gap:4px; padding-top:0 }
+  main:has(.welcome) h1 { font-size:19px; margin-bottom:2px }
+  main:has(.welcome) #caption { font-size:14px }
+  article:has(.welcome) header {
+    position:absolute; top:156px; right:calc(100% + var(--gap) + 2px);
+    width:var(--rail); height:24px; padding-left:4px; justify-content:start; font-size:16px;
+  }
+  article:has(.welcome) header span { display:none }
+  .grid { row-gap:3px }
+}

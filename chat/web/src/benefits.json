@@ -1,0 +1,51 @@
+{
+  "phone": {
+    "name": "폐휴대폰 반납",
+    "when": "폐휴대폰을 기부하거나 재활용할 수거처를 찾을 때만",
+    "detail": "나눔폰 택배 등 참여처에 기부·재활용 목적으로 반납하면 기본 적립액은 한 대당 1,000원이에요. 재판매용으로 넘기고 보상금을 받은 경우는 제외돼요.",
+    "url": "https://www.cpoint.or.kr/netzero/entGuide/nv_entGuideList.do?currentPageNo=1&incntvCd=I0007&p_incntvCd=I0007",
+    "label": "반납처 확인"
+  },
+  "recycle": {
+    "name": "고품질 재활용품 배출",
+    "when": "분리한 재활용품을 넘길 수거처나 적립 방법을 찾을 때만",
+    "detail": "수퍼빈 등 참여처가 인정한 재활용품은 1kg당 기본 300원씩 적립돼요. 가기 전에 수거처별 대상 품목과 앱 이용 방법을 확인하세요.",
+    "url": "https://www.cpoint.or.kr/netzero/entGuide/nv_entGuideList.do?currentPageNo=1&incntvCd=I0008&p_incntvCd=I0008",
+    "label": "수거처와 품목 확인"
+  },
+  "bike": {
+    "name": "공유자전거 이용",
+    "when": "공유자전거로 이동할 계획이거나 해당 혜택을 물을 때만",
+    "detail": "서울 따릉이·창원 누비자·지쿠 공유자전거의 기본 적립액은 인정 거리 1km당 100원이에요. 따릉이는 이용 전에 앱에서 탄소중립포인트를 신청하세요.",
+    "url": "https://www.cpoint.or.kr/netzero/entGuide/nv_entGuideList.do?currentPageNo=1&incntvCd=I0010&p_incntvCd=I0010",
+    "label": "자전거별 참여 방법"
+  },
+  "receipt": {
+    "name": "전자영수증 발급",
+    "when": "오프라인 결제 영수증을 전자로 받을 때만. 민원 증명서·고지서 제외",
+    "detail": "참여 매장에서 결제할 때 종이 없이 전자영수증만 받으면 건당 기본 10원이 적립돼요. 매장에 따라 결제 전에 앱에서 발급 설정이 필요해요.",
+    "url": "https://www.cpoint.or.kr/netzero/entGuide/nv_entGuideList.do?currentPageNo=1&incntvCd=I0001&p_incntvCd=I0001",
+    "label": "참여 매장 확인"
+  },
+  "energy": {
+    "name": "이사 후 에너지 절약 혜택 유지",
+    "when": "이사로 공과금이나 탄소중립포인트 에너지 가입 정보를 바꿀 때",
+    "detail": "탄소중립포인트 에너지에 참여 중이라면 이사 후 회원정보에서 주소와 별도 납부하는 전기·수도·가스 고객번호를 갱신해야 혜택을 이어갈 수 있어요. 서울로 이사하면 서울시 에코마일리지에 따로 가입하세요.",
+    "url": "https://www.cpoint.or.kr/user/guide/registGuide.do",
+    "label": "주소·고객번호 변경 안내"
+  },
+  "seoulWater": {
+    "name": "서울 수도요금 감면",
+    "when": "서울시 수도요금 고지서 수령이나 감면을 알아볼 때만",
+    "detail": "서울에서 종이 고지서 없이 수도요금 고지서를 문자·이메일·앱으로만 받으면 요금의 1%를 한 번에 200~1,000원 감면받을 수 있어요. 신청한 다음 달부터 적용돼요.",
+    "url": "https://etax.seoul.go.kr/AppGojiLstAction.tran?COMMAND=08&gl_gubun=g&gnb_id=0504&lnb_id=0504",
+    "label": "서울시 전자송달 안내"
+  },
+  "seoulTax": {
+    "name": "서울 정기분 지방세 세액공제",
+    "when": "서울시 정기분 재산세·자동차세·주민세 개인분·등록면허세 면허분 고지나 납부 시에만. 연납 제외",
+    "detail": "납부기한이 속한 달의 전월 말까지 종이 없는 전자송달 또는 자동납부를 신청하면 고지서당 800원, 둘 다 신청하면 1,600원을 공제받을 수 있어요. 자동차세 연납과 수시분·신고분은 제외돼요.",
+    "url": "https://etax.seoul.go.kr/AppGojiLstAction.tran?COMMAND=08&gl_gubun=g&gnb_id=0504&lnb_id=0504",
+    "label": "서울시 공제 조건 확인"
+  }
+}

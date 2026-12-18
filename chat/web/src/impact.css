@@ -1,0 +1,124 @@
+nav .row.impact-entry { align-items: flex-start; padding-block: 9px; text-align: left; }
+nav .impact-entry svg { margin-top: 1px; }
+.impact-entry small { display: block; color: var(--green); font-size: 12px; margin-top: 4px; line-height: 1.4; }
+.impact-switch { display: flex; gap: 21px; margin: -2px 0 17px; border-bottom: 1px solid var(--line); }
+.impact-switch button { color: var(--muted); border-radius: 0; padding: 4px 1px 10px; border-bottom: 2px solid transparent; }
+.impact-switch button[aria-pressed=true] { border-color: var(--green); color: var(--green); font-weight: 620; }
+dialog:has(.impact-switch) { width: min(500px, 100% - 28px); }
+.impact-switch + .guide-home { max-height: calc(91dvh - 156px); }
+.savings { font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.savings svg, .guide .plan-impact svg { width: 15px; height: 15px; flex: none; }
+.carbon-total { padding: 10px 0 17px; }
+.panel .carbon-total h3 { margin: 0; font-size: 14px; font-weight: 500; color: var(--secondary); }
+.carbon-figure { margin-top: 3px; color: var(--green); font-weight: 540; font-size: 20px; }
+.carbon-total strong { font-size: 44px; line-height: 1.2; font-weight: 650; letter-spacing: -.045em; }
+.carbon-settings { margin-top: 7px; font-size: 13px; }
+.carbon-settings summary, .guide .plan-impact summary { list-style: none; display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 32px; color: var(--secondary); cursor: pointer; }
+.carbon-settings summary::-webkit-details-marker, .guide .plan-impact summary::-webkit-details-marker { display: none; }
+.carbon-settings[open] summary svg:last-child, .plan-impact[open] summary svg:last-child { transform: rotate(180deg); }
+.carbon-fields { background: var(--side); padding: 10px 15px; margin-top: 6px; border-radius: 10px; }
+.carbon-fields label { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 42px; }
+.carbon-fields input { accent-color: var(--green); }
+.manual-distance input[type=number] { width: 78px; text-align: right; padding: 5px; border-radius: 6px; border: 1px solid var(--border); background: var(--field); }
+.carbon-fields select { border-radius: 6px; padding: 5px; background: var(--field); border: 1px solid var(--border); }
+
+.carbon-calc { border-top: 1px solid var(--line); margin-top: 6px; padding: 10px 0 2px; }
+.carbon-calc a, .carbon-start { display: inline-flex; align-items: center; gap: 4px; color: var(--green); text-decoration: none; margin-top: 4px; }
+.carbon-start { padding: 10px 14px; background: var(--tint); width: 100%; }
+.geo-distance, .carbon-calc span { white-space: nowrap; }
+.carbon-calc a:hover { text-decoration: underline; }
+.carbon-breakdown { display: flex; gap: 24px; color: var(--secondary); font-size: 14px; margin-bottom: 13px; }
+.carbon-breakdown b { margin-left: 4px; color: var(--text); font-weight: 600; }
+.impact-items button { text-align: left; padding: 14px 0; width: 100%; border-top: 1px solid var(--line); border-radius: 0; line-height: 1.5; }
+.impact-items span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 15px; font-weight: 550; }
+.impact-items small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 3px; }
+.impact-items b { color: var(--green); white-space: nowrap; font-size: 14px; font-weight: 580; }
+.impact-items svg { color: var(--muted); }
+.impact-items button:hover span { color: var(--green); }
+.savings .primary { min-height: 41px; width: 100%; margin-top: 10px; }
+.guide .plan-impact { font-size: 13px; color: var(--secondary); margin: 8px 0; }
+.guide .plan-impact summary { color: var(--green); font-size: 14px; font-weight: 550; }
+.guide .plan-impact p { margin: 4px 0 0; font-size: 13px; }
+.guide .copy-checklist { font-size: 14px; color: var(--green); background: var(--tint); padding: 10px 14px; margin: 16px 0 0; }
+@media (max-height: 570px) {
+  .impact-switch + .guide-home { max-height: none; }
+}
+
+.carbon-figure small { display: inline-block; margin-left: 6px; font-size: 12px; color: var(--muted); }
+.nearby { margin-top: 10px; }
+.location-row, .nearby-stops > div { display: flex; align-items: center; gap: 6px; }
+.nearby-stops { flex: 1; display: grid; gap: 4px; font-size: 14px; }
+.nearby-stops svg { color: var(--green); }
+.location-row button { color: var(--muted); min-height: 34px; min-width: 32px; }
+.location-row .locate:only-child { background: var(--tint); padding: 7px 12px; color: var(--green); font-size: 14px; }
+.location-row .locate:only-child:hover { background: var(--selected); }
+.nearby [role=status]:not(:empty) { color: var(--muted); margin-top: 6px; font-size: 13px; }
+.geo-credit { font-size: 11px; color: var(--muted); }
+.geo-credit a { color: inherit; text-decoration: none; white-space: nowrap; }
+.geo-credit a:hover { text-decoration: underline; }
+
+.resolution {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 3px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.resolution span { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+.resolution svg { width: 14px; height: 14px; color: var(--green); }
+.resolution button {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 3px 6px;
+  font-weight: 550;
+  color: var(--secondary);
+  border-radius: 5px;
+}
+.resolution .view-savings { color: var(--green); gap: 2px; }
+.resolution button:hover { color: var(--green); }
+dialog:has(.saving-check) { width: min(398px, 100% - 28px); }
+.saving-check fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+.saving-check fieldset + fieldset { margin-top: 14px; }
+.saving-check legend { color: var(--secondary); padding: 0; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.saving-check label { display: flex; align-items: center; gap: 9px; min-height: 40px; font-size: 15px; cursor: pointer; }
+.saving-check input { width: 17px; height: 17px; accent-color: var(--green); margin: 0; flex-shrink: 0; }
+.saving-check .saving-sheets { margin: 0 0 6px 26px; color: var(--secondary); font-size: 14px; }
+.saving-sheets input[type=number] { padding: 4px; text-align: right; width: 68px; height: 36px; border-radius: 6px; background: var(--field); border: 1px solid var(--border); }
+.saving-check small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.shared-trip { display: flex; align-items: center; gap: 8px; min-height: 38px; margin-top: 6px; font-size: 14px; cursor: pointer; }
+.shared-trip input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); }
+.saving-check + .form-actions { flex-wrap: wrap; }
+.saving-check + .form-actions button:disabled { background: var(--side); color: var(--muted); }
+.road-consent { font-size: 13px; color: var(--secondary); line-height: 1.6; }
+.road-consent a { color: var(--green); }
+.road-consent .location-row { margin-top: 6px; }
+.road-consent button.locate { background: var(--tint); color: var(--green); padding: 6px 11px; }
+.nearby-stops { min-width: 0; overflow-wrap: anywhere; }
+@media (pointer: coarse), (max-width: 560px) {
+  .resolution button { min-height: 44px; min-width: 44px; }
+}
+.panel .no-savings { color: var(--muted); margin-top: 10px; font-size: 13px; }
+
+.carbon-total > .manual-distance { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; color: var(--secondary); }
+.manual-distance span { white-space: nowrap; color: var(--text); }
+.manual-distance input { font-variant-numeric: tabular-nums; }
+.nearby-stops > div { min-width: 0; }
+.nearby-stops select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--field);
+  text-overflow: ellipsis;
+}
+.panel .route-basis { font-size: 13px; margin: 9px 0 0; color: var(--muted); }
+@media (max-width: 420px) {
+  .location-row { flex-wrap: wrap; }
+  .location-row .nearby-stops { flex-basis: 100%; }
+}

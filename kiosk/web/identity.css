@@ -1,0 +1,16 @@
+/* Shared by the kiosk and the local chat shell. */
+:root {
+  --civic-ink: #142f3c;
+  --civic-copy: #344f59;
+  --civic-muted: #4d646c;
+  --civic-action: #006956;
+  --civic-strong: #004b40;
+  --civic-line: #ccd9d9;
+  --civic-surface: #f2f6f5;
+  --civic-tint: #e1f2ec;
+  --civic-focus: #00695b;
+  --civic-type: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --civic-radius: 10px;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, select, input, textarea, summary { touch-action: manipulation }

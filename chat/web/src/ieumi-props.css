@@ -1,0 +1,145 @@
+.mascot > .ieumi-props {
+  position: absolute;
+  inset: 0;
+}
+
+/* At rest every prop shows the entire symbol, including the ink on the sheet. */
+@media (prefers-reduced-motion: no-preference) {
+  .mascot > .ieumi-props .voice {
+    transform-origin: 72px 28px;
+    animation: ieumi-talk 1.6s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .file {
+    animation: ieumi-file 2.2s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .cover {
+    transform-origin: 50px 91px;
+    animation: ieumi-open 2.2s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .bookmark {
+    animation: ieumi-bookmark 2.3s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .focus {
+    transform-origin: 46px 48px;
+    animation: ieumi-focus 2s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .camera {
+    animation: ieumi-snap 2s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .coin {
+    transform-origin: 80px 77px;
+    animation: ieumi-coin 1.9s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .transfer {
+    transform-origin: 55px 77px;
+    animation: ieumi-transfer 2.4s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .thought circle {
+    animation: ieumi-thought 1.35s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .thought circle:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .mascot > .ieumi-props .thought circle:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .mascot > .ieumi-props .lens {
+    animation: ieumi-scan 1.8s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .page {
+    transform-origin: 0 0;
+    animation: ieumi-turn-page 2.1s ease-in-out infinite;
+  }
+  .mascot > .ieumi-props .pencil {
+    animation: ieumi-pencil 1.55s linear infinite;
+  }
+  .mascot > .ieumi-props .mark {
+    stroke-dasharray: 1;
+    animation: ieumi-ink 1.55s linear infinite;
+  }
+  .mascot > .ieumi-props .ask-sign,
+  .mascot > .ieumi-props .tick,
+  .mascot > .ieumi-props .leaf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: ieumi-lift 0.42s ease-out both;
+  }
+  .mascot > .ieumi-props .leaf {
+    transform-origin: 0 100%;
+    animation-duration: 0.65s;
+  }
+}
+
+@keyframes ieumi-talk {
+  18%, 67% { transform: scale(1.06); }
+  46%, 88% { transform: scale(.84); }
+}
+@keyframes ieumi-file {
+  0%, 100% { transform: translateY(3px); }
+  33%, 55% { transform: translate(3px, -9px); }
+}
+@keyframes ieumi-open {
+  23%, 67% { transform: scaleY(.66); }
+}
+@keyframes ieumi-bookmark {
+  0%, 24%, 95%, 100% { transform: translateY(-2px); }
+  47%, 76% { transform: translateY(5px); }
+}
+@keyframes ieumi-focus {
+  0%, 12%, 92%, 100% { transform: scale(1.12); }
+  40% { transform: scale(.93); }
+  57%, 75% { transform: none; }
+}
+@keyframes ieumi-snap {
+  48%, 74% { transform: none; }
+  60% { transform: translateY(-4px); }
+}
+@keyframes ieumi-coin {
+  0%, 59%, 100% { transform: none; }
+  20% { transform: translateY(-11px) rotate(-16deg); }
+  42% { transform: translateY(2px) rotate(5deg); }
+  49% { transform: translateY(-2px); }
+}
+@keyframes ieumi-transfer {
+  0%, 10%, 100% { transform: none; }
+  48%, 72% { transform: translate(23px, -3px) scale(.78); }
+}
+
+@keyframes ieumi-thought {
+  0%, 42%, 100% { transform: translateY(0); }
+  21% { transform: translateY(-6px); }
+}
+
+@keyframes ieumi-scan {
+  0%, 100% { transform: translate(-7px, -1px); }
+  32% { transform: translate(4px, -3px); }
+  58% { transform: translate(5px, 3px); }
+  82% { transform: translate(-5px, 4px); }
+}
+
+@keyframes ieumi-turn-page {
+  0%, 15%, 90%, 100% { transform: scaleX(1) skewY(0); }
+  30%, 75% { transform: scaleX(0.18) skewY(-9deg); }
+  45%, 60% { transform: scaleX(-0.68) skewY(3deg); }
+}
+
+/* Pencil tip follows the two segments of the check before lifting to start again. */
+@keyframes ieumi-pencil {
+  0%, 10%, 100% { transform: translate(-5px, -5px); }
+  25% { transform: translate(0, 0); }
+  60% { transform: translate(11px, -12px); }
+  73% { transform: translate(10px, -15px); }
+  89% { transform: translate(-4px, -11px); }
+}
+
+@keyframes ieumi-ink {
+  0%, 10% { stroke-dashoffset: 1; opacity: 1; }
+  60%, 78% { stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ieumi-lift {
+  from { transform: scale(0.52) rotate(-12deg); opacity: 0; }
+  65% { transform: scale(1.06) rotate(3deg); opacity: 1; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}

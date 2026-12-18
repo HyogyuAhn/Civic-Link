@@ -1,0 +1,42 @@
+.prose > * { margin: 0; }
+.prose > * + * { margin-top: .76em; }
+.prose h3 {
+  font-size: 1.04em;
+  letter-spacing: -.024em;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.prose > h3:not(:first-child) { margin-top: 1.2em; }
+.prose h3 + * { margin-top: .36em; }
+.prose strong, .prose dt { font-weight: 630; }
+.prose ol, .prose ul { padding-inline-start: 1.45em; }
+.prose .list-label { display: block; }
+.prose li { padding-inline-start: .24em; }
+.prose li + li { margin-top: .42em; }
+.prose li::marker { color: var(--green); font-weight: 650; }
+.prose dl > div {
+  display: grid;
+  grid-template-columns: minmax(5em, 23%) minmax(0, 1fr);
+  gap: .85em;
+  padding-block: .46em;
+}
+.prose dl > div + div { border-top: 1px solid var(--line); }
+.prose dl > div:first-child { padding-top: 0; }
+.prose dl > div:last-child { padding-bottom: 0; }
+.prose dd { margin: 0; }
+.answer-table {
+  overflow-x: auto;
+  max-width: 100%;
+  border-block: 1px solid var(--border);
+  font-size: .94em;
+  line-height: 1.6;
+}
+.answer-table:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.answer-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.answer-table th { background: var(--tint); font-weight: 620; }
+.answer-table :is(th, td) { min-width: 6em; padding: .56em .72em; vertical-align: top; }
+.answer-table tbody tr + tr { border-top: 1px solid var(--line); }
+@media (max-width: 520px) {
+  .prose dl > div { grid-template-columns: minmax(0, 1fr); gap: .05em; }
+  .prose dt { font-size: .94em; }
+}

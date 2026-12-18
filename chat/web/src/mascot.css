@@ -1,0 +1,17 @@
+.mascot {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  isolation: isolate;
+  line-height: 0;
+  vertical-align: middle;
+  user-select: none;
+  transform-origin: 43% 96%;
+}
+.mascot > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "assets": [
+    {
+      "archive": "data/corpus/corpus.sqlite.gz",
+      "target": "data/corpus/civic.sqlite",
+      "kind": "corpus",
+      "bytes": 14925824,
+      "sha256": "f0049d9199e86bdad57bd09a4c6d07befcdc874649db308f898344e45ffbf11e",
+      "archive_sha256": "a7536a83edbae7eb126d7133ee248c63aab9545d4557d31bffe37949c791bd99",
+      "fingerprint": "c8b3b854cae6eb47408c84b71380c7d02d910387e87362bd016d216e684438be",
+      "corpus_hash": "e55238fddf3882dd3dab97cce5faa8c6b136f2dd89934cc3ff2f445abda59863"
+    }
+  ]
+}
